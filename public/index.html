@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Game</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Chess Game</h1>
+      <div class="game-info">
+        <span id="game-id" class="game-id"></span>
+        <span id="player-color" class="player-color"></span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="game-controls">
+        <button id="create-game-btn" class="btn btn-primary">Create New Game</button>
+        <div class="join-game-section">
+          <input type="text" id="game-id-input" placeholder="Enter Game ID" class="input">
+          <button id="join-game-btn" class="btn btn-secondary">Join Game</button>
+        </div>
+        <button id="flip-board-btn" class="btn btn-tertiary" disabled>Flip Board</button>
+      </div>
+
+      <div class="game-area">
+        <div class="player-info player-info-top">
+          <span class="player-name" id="opponent-name">Waiting for opponent...</span>
+          <span class="player-status" id="opponent-status"></span>
+        </div>
+
+        <div id="chess-board" class="chess-board"></div>
+
+        <div class="player-info player-info-bottom">
+          <span class="player-name" id="player-name">You</span>
+          <span class="player-status" id="player-status"></span>
+        </div>
+      </div>
+
+      <aside class="game-sidebar">
+        <div class="status-panel">
+          <h3>Game Status</h3>
+          <div id="status" class="status-text">Not in game</div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Position Info</h3>
+          <div class="info-item">
+            <label>FEN:</label>
+            <div id="fen" class="info-value">-</div>
+          </div>
+          <div class="info-item">
+            <label>Turn:</label>
+            <div id="turn" class="info-value">-</div>
+          </div>
+        </div>
+
+        <div class="moves-panel">
+          <h3>Move History</h3>
+          <div id="move-history" class="move-history"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
